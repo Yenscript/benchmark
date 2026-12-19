@@ -22,14 +22,14 @@ better. `n/a` means the benchmark was intentionally skipped for that language.
 
 | Language | fib | loop | array | string |
 | --- | ---: | ---: | ---: | ---: |
-| Yenscript | 15.000 | 34.000 | 13.000 | 1.000 |
-| Lua | 101.000 | 82.000 | 49.000 | 301.000 |
-| Python | 211.743 | 471.380 | 181.636 | 1.646 |
-| Ruby | 108.715 | 246.826 | 142.857 | 958.026 |
-| JavaScript | 15.457 | 32.751 | 21.248 | 1.688 |
-| PHP | 214.161 | 150.150 | 89.521 | 35.276 |
-| VBScript | 1089.844 | 796.875 | 550.781 | 226.562 |
-| PowerShell | n/a | 941.509 | 464.348 | 1910.500 |
+| Yenscript | 16.000 | 34.000 | 14.000 | <0.001 |
+| Lua | 109.000 | 92.000 | 54.000 | 339.000 |
+| Python | 238.964 | 517.499 | 206.455 | 1.800 |
+| Ruby | 123.478 | 339.946 | 174.802 | 1085.008 |
+| JavaScript | 17.167 | 34.002 | 23.186 | 2.278 |
+| PHP | 234.606 | 161.420 | 98.107 | 35.850 |
+| VBScript | 1128.906 | 808.594 | 570.312 | 292.969 |
+| PowerShell | n/a | 968.641 | 473.732 | 1952.201 |
 
 Checksums were validated for every language: `fib=2178309`, `loop=997765`,
 `array=995781`, `string=200000`. Full per-run data and relative-speed tables are
@@ -40,9 +40,10 @@ in [results/results.md](results/results.md) and [results/results.json](results/r
 - For recursive calls and tight numeric loops, Yenscript is in the same range as
   Lua and JavaScript and faster than the dynamic interpreters in this run.
 - In this run Yenscript has the lowest median for all four workloads: it is
-  tied with JavaScript on `fib`, about 1.04x slower on `loop`, and faster on
-  `array` and `string`. Other runtimes can also fluctuate with host load, so
-  compare medians from the same run.
+  tied with JavaScript on `loop`, slightly faster on `fib`, and faster on
+  `array`; its `string` median is below the 1 ms timer resolution. Other
+  runtimes can also fluctuate with host load, so compare medians from the same
+  run.
 - Yenscript's optimized string self-append is fastest in this run (1.000 ms at
   20,000 concatenations versus 1.691 ms for JavaScript). Sub-millisecond values
   are near the `monotonicMillis` timer floor, so compare those results
