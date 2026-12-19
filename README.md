@@ -22,14 +22,14 @@ better. `n/a` means the benchmark was intentionally skipped for that language.
 
 | Language | fib | loop | array | string |
 | --- | ---: | ---: | ---: | ---: |
-| Yenscript | 36.000 | 35.000 | 21.000 | 1.000 |
-| Lua | 109.000 | 82.000 | 48.000 | 286.000 |
-| Python | 204.430 | 456.697 | 176.812 | 1.601 |
-| Ruby | 106.534 | 238.450 | 139.892 | 945.381 |
-| JavaScript | 15.303 | 32.788 | 20.595 | 1.826 |
-| PHP | 273.883 | 219.110 | 127.033 | 34.236 |
-| VBScript | 1054.688 | 761.719 | 535.156 | 214.844 |
-| PowerShell | n/a | 949.067 | 482.614 | 1953.839 |
+| Yenscript | 20.000 | 38.000 | 18.000 | 1.000 |
+| Lua | 110.000 | 91.000 | 53.000 | 335.000 |
+| Python | 229.258 | 522.249 | 206.223 | 1.983 |
+| Ruby | 122.353 | 277.881 | 157.190 | 1062.412 |
+| JavaScript | 17.507 | 33.515 | 22.738 | 1.996 |
+| PHP | 232.850 | 161.498 | 98.553 | 37.935 |
+| VBScript | 1156.250 | 851.562 | 589.844 | 273.438 |
+| PowerShell | n/a | 1017.414 | 509.965 | 2325.398 |
 
 Checksums were validated for every language: `fib=2178309`, `loop=997765`,
 `array=995781`, `string=200000`. Full per-run data and relative-speed tables are
@@ -39,8 +39,9 @@ in [results/results.md](results/results.md) and [results/results.json](results/r
 
 - For recursive calls and tight numeric loops, Yenscript is in the same range as
   Lua and JavaScript and faster than the dynamic interpreters in this run.
-- JavaScript is fastest on `fib`, `loop`, and `array` in this run. Yenscript is
-  about 1.1x slower on `loop`, 2.35x on `fib`, and 1.02x on `array`.
+- Yenscript is within about 1.15x of JavaScript on `fib` and `loop`, and is
+  fastest on `array` and `string` in this run. Other runtimes can also fluctuate
+  with host load, so compare medians from the same run.
 - Yenscript's optimized string self-append is fastest in this run (1.000 ms at
   20,000 concatenations versus 1.691 ms for JavaScript). Sub-millisecond values
   are near the `monotonicMillis` timer floor, so compare those results
