@@ -1,6 +1,6 @@
 # Yenscript benchmark results
 
-Generated: 2026-12-19T12:08:29.827150+00:00
+Generated: 2026-12-19T12:39:25.247793+00:00
 
 Host: 12th Gen Intel(R) Core(TM) i5-12450H; Windows-10-10.0.19045-SP0; 12 logical CPUs
 
@@ -11,14 +11,14 @@ Times are milliseconds; lower is better. `n/a` means the benchmark was intention
 
 | Language | fib | loop | array | string |
 | --- | ---: | ---: | ---: | ---: |
-| Yenscript | 20.000 | 38.000 | 18.000 | 1.000 |
-| Lua | 110.000 | 91.000 | 53.000 | 335.000 |
-| Python | 229.258 | 522.249 | 206.223 | 1.983 |
-| Ruby | 122.353 | 277.881 | 157.190 | 1062.412 |
-| JavaScript | 17.507 | 33.515 | 22.738 | 1.996 |
-| PHP | 232.850 | 161.498 | 98.553 | 37.935 |
-| VBScript | 1156.250 | 851.562 | 589.844 | 273.438 |
-| PowerShell | n/a | 1017.414 | 509.965 | 2325.398 |
+| Yenscript | 15.000 | 34.000 | 13.000 | 1.000 |
+| Lua | 101.000 | 82.000 | 49.000 | 301.000 |
+| Python | 211.743 | 471.380 | 181.636 | 1.646 |
+| Ruby | 108.715 | 246.826 | 142.857 | 958.026 |
+| JavaScript | 15.457 | 32.751 | 21.248 | 1.688 |
+| PHP | 214.161 | 150.150 | 89.521 | 35.276 |
+| VBScript | 1089.844 | 796.875 | 550.781 | 226.562 |
+| PowerShell | n/a | 941.509 | 464.348 | 1910.500 |
 
 ## Versions
 
@@ -39,14 +39,14 @@ Each cell is the language's median divided by the fastest median among languages
 
 | Language | fib | loop | array | string |
 | --- | ---: | ---: | ---: | ---: |
-| Yenscript | 1.14x | 1.13x | 1.00x | 1.00x |
-| Lua | 6.28x | 2.72x | 2.94x | 335.00x |
-| Python | 13.10x | 15.58x | 11.46x | 1.98x |
-| Ruby | 6.99x | 8.29x | 8.73x | 1062.41x |
-| JavaScript | 1.00x | 1.00x | 1.26x | 2.00x |
-| PHP | 13.30x | 4.82x | 5.48x | 37.94x |
-| VBScript | 66.05x | 25.41x | 32.77x | 273.44x |
-| PowerShell | n/a | 30.36x | 28.33x | 2325.40x |
+| Yenscript | 1.00x | 1.04x | 1.00x | 1.00x |
+| Lua | 6.73x | 2.50x | 3.77x | 301.00x |
+| Python | 14.12x | 14.39x | 13.97x | 1.65x |
+| Ruby | 7.25x | 7.54x | 10.99x | 958.03x |
+| JavaScript | 1.03x | 1.00x | 1.63x | 1.69x |
+| PHP | 14.28x | 4.58x | 6.89x | 35.28x |
+| VBScript | 72.66x | 24.33x | 42.37x | 226.56x |
+| PowerShell | n/a | 28.75x | 35.72x | 1910.50x |
 
 ## Workloads
 
