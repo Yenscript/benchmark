@@ -1,0 +1,73 @@
+@AutomaticOwnershipManagment;
+
+using package system;
+from system import *;
+using package operating_system as os;
+
+fn fib(n: int): int {
+    if (n < 2) {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+
+fn benchLoop(n: int): int {
+    var sum: int = 0;
+    for (var i: int = 0; i < n; i += 1) {
+        sum = (sum + (i % 97)) % 1000003;
+    }
+    return sum;
+}
+
+fn benchArray(n: int): int {
+    const values: table<int> = {};
+    values:Resize(n);
+    for (var i: int = 0; i < n; i += 1) {
+        values:Set(i, i % 251);
+    }
+    var sum: int = 0;
+    for (var i: int = 0; i < n; i += 1) {
+        var value: int = values:Get(i);
+        value = (value + 1) % 251;
+        values:Set(i, value);
+        sum = (sum + value) % 1000003;
+    }
+    return sum;
+}
+
+fn benchString(n: int): int {
+    var text: string = "";
+    const piece: string = "abcdefghij";
+    for (var i: int = 0; i < n; i += 1) {
+        text = text + piece;
+    }
+    return strings:byteLength(text);
+}
+
+fn report(name: string, elapsedMs: int, checksum: int): void {
+    console:print(
+        name + "\t" + convert:intToString(elapsedMs * 1000) + "\t" + convert:intToString(checksum)
+    );
+}
+
+fn main() {
+    var started: int = os:monotonicMillis();
+    const fibChecksum: int = fib(32);
+    const fibElapsed: int = os:monotonicMillis() - started;
+    report("fib", fibElapsed, fibChecksum);
+
+    started = os:monotonicMillis();
+    const loopChecksum: int = benchLoop(10000000);
+    const loopElapsed: int = os:monotonicMillis() - started;
+    report("loop", loopElapsed, loopChecksum);
+
+    started = os:monotonicMillis();
+    const arrayChecksum: int = benchArray(2000000);
+    const arrayElapsed: int = os:monotonicMillis() - started;
+    report("array", arrayElapsed, arrayChecksum);
+
+    started = os:monotonicMillis();
+    const stringChecksum: int = benchString(10000);
+    const stringElapsed: int = os:monotonicMillis() - started;
+    report("string", stringElapsed, stringChecksum);
+}
