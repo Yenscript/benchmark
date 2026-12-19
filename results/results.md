@@ -1,6 +1,6 @@
 # Yenscript benchmark results
 
-Generated: 2026-12-19T10:14:17.051325+00:00
+Generated: 2026-12-19T10:37:20.845830+00:00
 
 Host: 12th Gen Intel(R) Core(TM) i5-12450H; Windows-10-10.0.19045-SP0; 12 logical CPUs
 
@@ -11,14 +11,14 @@ Times are milliseconds; lower is better. `n/a` means the benchmark was intention
 
 | Language | fib | loop | array | string |
 | --- | ---: | ---: | ---: | ---: |
-| Yenscript | 36.000 | 55.000 | 70.000 | <0.001 |
-| Lua | 98.000 | 81.000 | 47.000 | 285.000 |
-| Python | 204.113 | 451.133 | 177.232 | 1.614 |
-| Ruby | 106.347 | 240.831 | 137.992 | 944.339 |
-| JavaScript | 15.093 | 31.797 | 20.359 | 1.975 |
-| PHP | 205.305 | 143.966 | 85.132 | 34.423 |
-| VBScript | 1023.438 | 777.344 | 535.156 | 210.938 |
-| PowerShell | n/a | 911.215 | 441.890 | 1752.420 |
+| Yenscript | 37.000 | 55.000 | 28.000 | 1.000 |
+| Lua | 101.000 | 79.000 | 61.000 | 285.000 |
+| Python | 202.763 | 449.093 | 174.906 | 1.660 |
+| Ruby | 106.269 | 235.161 | 137.389 | 918.183 |
+| JavaScript | 15.558 | 31.218 | 21.040 | 1.691 |
+| PHP | 212.894 | 144.279 | 85.323 | 33.951 |
+| VBScript | 1023.438 | 773.438 | 535.156 | 207.031 |
+| PowerShell | n/a | 912.867 | 438.566 | 1739.261 |
 
 ## Versions
 
@@ -39,14 +39,14 @@ Each cell is the language's median divided by the fastest median among languages
 
 | Language | fib | loop | array | string |
 | --- | ---: | ---: | ---: | ---: |
-| Yenscript | 2.39x | 1.73x | 3.44x | n/a |
-| Lua | 6.49x | 2.55x | 2.31x | n/a |
-| Python | 13.52x | 14.19x | 8.71x | n/a |
-| Ruby | 7.05x | 7.57x | 6.78x | n/a |
-| JavaScript | 1.00x | 1.00x | 1.00x | n/a |
-| PHP | 13.60x | 4.53x | 4.18x | n/a |
-| VBScript | 67.81x | 24.45x | 26.29x | n/a |
-| PowerShell | n/a | 28.66x | 21.70x | n/a |
+| Yenscript | 2.38x | 1.76x | 1.33x | 1.00x |
+| Lua | 6.49x | 2.53x | 2.90x | 285.00x |
+| Python | 13.03x | 14.39x | 8.31x | 1.66x |
+| Ruby | 6.83x | 7.53x | 6.53x | 918.18x |
+| JavaScript | 1.00x | 1.00x | 1.00x | 1.69x |
+| PHP | 13.68x | 4.62x | 4.06x | 33.95x |
+| VBScript | 65.78x | 24.78x | 25.44x | 207.03x |
+| PowerShell | n/a | 29.24x | 20.84x | 1739.26x |
 
 ## Workloads
 

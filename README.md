@@ -22,14 +22,14 @@ better. `n/a` means the benchmark was intentionally skipped for that language.
 
 | Language | fib | loop | array | string |
 | --- | ---: | ---: | ---: | ---: |
-| Yenscript | 36.000 | 55.000 | 70.000 | <0.001 |
-| Lua | 98.000 | 81.000 | 47.000 | 285.000 |
-| Python | 204.113 | 451.133 | 177.232 | 1.614 |
-| Ruby | 106.347 | 240.831 | 137.992 | 944.339 |
-| JavaScript | 15.093 | 31.797 | 20.359 | 1.975 |
-| PHP | 205.305 | 143.966 | 85.132 | 34.423 |
-| VBScript | 1023.438 | 777.344 | 535.156 | 210.938 |
-| PowerShell | n/a | 911.215 | 441.890 | 1752.420 |
+| Yenscript | 37.000 | 55.000 | 28.000 | 1.000 |
+| Lua | 101.000 | 79.000 | 61.000 | 285.000 |
+| Python | 202.763 | 449.093 | 174.906 | 1.660 |
+| Ruby | 106.269 | 235.161 | 137.389 | 918.183 |
+| JavaScript | 15.558 | 31.218 | 21.040 | 1.691 |
+| PHP | 212.894 | 144.279 | 85.323 | 33.951 |
+| VBScript | 1023.438 | 773.438 | 535.156 | 207.031 |
+| PowerShell | n/a | 912.867 | 438.566 | 1739.261 |
 
 Checksums were validated for every language: `fib=2178309`, `loop=997765`,
 `array=995781`, `string=200000`. Full per-run data and relative-speed tables are
@@ -40,10 +40,11 @@ in [results/results.md](results/results.md) and [results/results.json](results/r
 - For recursive calls and tight numeric loops, Yenscript is in the same range as
   Lua and JavaScript and faster than the dynamic interpreters in this run.
 - JavaScript is fastest on `fib`, `loop`, and `array` in this run. Yenscript is
-  about 1.7x slower on `loop`, 2.4x on `fib`, and 3.4x on `array`.
-- Yenscript's optimized string self-append is below the 1 ms `monotonicMillis`
-  resolution (`<0.001` ms) at 20,000 concatenations; its relative-speed cell is
-  shown as `n/a` because the timer floor is zero in the raw samples.
+  about 1.8x slower on `loop`, 2.4x on `fib`, and 1.3x on `array`.
+- Yenscript's optimized string self-append is fastest in this run (1.000 ms at
+  20,000 concatenations versus 1.691 ms for JavaScript). Sub-millisecond values
+  are near the `monotonicMillis` timer floor, so compare those results
+  directionally.
 - `string` is highly implementation-sensitive: it measures idiomatic repeated
   concatenation (`+`, `..`, `.=`, `+=`), so CPython's in-place optimization and
   V8's ropes are much faster than building immutable strings in Yenscript, Lua,
