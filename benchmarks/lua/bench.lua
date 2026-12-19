@@ -1,7 +1,7 @@
 local FIB_N = 32
 local LOOP_N = 10000000
 local ARRAY_N = 2000000
-local STRING_N = 10000
+local STRING_N = 20000
 local PIECE = "abcdefghij"
 
 local function fib(n)

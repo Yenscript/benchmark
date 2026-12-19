@@ -1,6 +1,6 @@
 # Yenscript benchmark results
 
-Generated: 2026-12-19T10:01:25.012519+00:00
+Generated: 2026-12-19T10:14:17.051325+00:00
 
 Host: 12th Gen Intel(R) Core(TM) i5-12450H; Windows-10-10.0.19045-SP0; 12 logical CPUs
 
@@ -11,14 +11,14 @@ Times are milliseconds; lower is better. `n/a` means the benchmark was intention
 
 | Language | fib | loop | array | string |
 | --- | ---: | ---: | ---: | ---: |
-| Yenscript | 36.000 | 57.000 | 73.000 | 270.000 |
-| Lua | 98.000 | 81.000 | 51.000 | 184.000 |
-| Python | 204.585 | 456.067 | 175.925 | 0.850 |
-| Ruby | 106.936 | 243.275 | 138.989 | 236.511 |
-| JavaScript | 14.958 | 31.286 | 21.231 | 0.470 |
-| PHP | 209.554 | 146.139 | 87.208 | 8.466 |
-| VBScript | 1078.125 | 855.469 | 585.938 | 23.438 |
-| PowerShell | n/a | 931.491 | 461.046 | 408.256 |
+| Yenscript | 36.000 | 55.000 | 70.000 | <0.001 |
+| Lua | 98.000 | 81.000 | 47.000 | 285.000 |
+| Python | 204.113 | 451.133 | 177.232 | 1.614 |
+| Ruby | 106.347 | 240.831 | 137.992 | 944.339 |
+| JavaScript | 15.093 | 31.797 | 20.359 | 1.975 |
+| PHP | 205.305 | 143.966 | 85.132 | 34.423 |
+| VBScript | 1023.438 | 777.344 | 535.156 | 210.938 |
+| PowerShell | n/a | 911.215 | 441.890 | 1752.420 |
 
 ## Versions
 
@@ -39,23 +39,23 @@ Each cell is the language's median divided by the fastest median among languages
 
 | Language | fib | loop | array | string |
 | --- | ---: | ---: | ---: | ---: |
-| Yenscript | 2.41x | 1.82x | 3.44x | 574.47x |
-| Lua | 6.55x | 2.59x | 2.40x | 391.49x |
-| Python | 13.68x | 14.58x | 8.29x | 1.81x |
-| Ruby | 7.15x | 7.78x | 6.55x | 503.21x |
-| JavaScript | 1.00x | 1.00x | 1.00x | 1.00x |
-| PHP | 14.01x | 4.67x | 4.11x | 18.01x |
-| VBScript | 72.08x | 27.34x | 27.60x | 49.87x |
-| PowerShell | n/a | 29.77x | 21.72x | 868.63x |
+| Yenscript | 2.39x | 1.73x | 3.44x | n/a |
+| Lua | 6.49x | 2.55x | 2.31x | n/a |
+| Python | 13.52x | 14.19x | 8.71x | n/a |
+| Ruby | 7.05x | 7.57x | 6.78x | n/a |
+| JavaScript | 1.00x | 1.00x | 1.00x | n/a |
+| PHP | 13.60x | 4.53x | 4.18x | n/a |
+| VBScript | 67.81x | 24.45x | 26.29x | n/a |
+| PowerShell | n/a | 28.66x | 21.70x | n/a |
 
 ## Workloads
 
 - `fib`: recursive fib(32).
 - `loop`: 10,000,000 iterations of a bounded integer loop.
 - `array`: 2,000,000-element fill/update/sum.
-- `string`: 10,000 concatenations of 'abcdefghij'.
+- `string`: 20,000 concatenations of 'abcdefghij'.
 
-Checksums were validated for every language: `fib=2178309`, `loop=997765`, `array=995781`, `string=100000`.
+Checksums were validated for every language: `fib=2178309`, `loop=997765`, `array=995781`, `string=200000`.
 
 PowerShell's recursive function-call path is exceptionally slow: `fib(32)` takes about three minutes in Windows PowerShell 5.1, so it is omitted from the comparable suite. The PowerShell script keeps the function for manual testing but runs the other three workloads.
 

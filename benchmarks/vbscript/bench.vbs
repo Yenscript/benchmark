@@ -3,7 +3,7 @@ Option Explicit
 Const FIB_N = 32
 Const LOOP_N = 10000000
 Const ARRAY_N = 2000000
-Const STRING_N = 10000
+Const STRING_N = 20000
 Const PIECE = "abcdefghij"
 
 Function Fib(n)

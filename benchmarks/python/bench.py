@@ -3,7 +3,7 @@ import time
 FIB_N = 32
 LOOP_N = 10_000_000
 ARRAY_N = 2_000_000
-STRING_N = 10_000
+STRING_N = 20_000
 PIECE = "abcdefghij"
 
 

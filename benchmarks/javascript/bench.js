@@ -5,7 +5,7 @@ const { performance } = require("node:perf_hooks");
 const FIB_N = 32;
 const LOOP_N = 10_000_000;
 const ARRAY_N = 2_000_000;
-const STRING_N = 10_000;
+const STRING_N = 20_000;
 const PIECE = "abcdefghij";
 
 function fib(n) {

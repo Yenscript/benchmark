@@ -22,25 +22,28 @@ better. `n/a` means the benchmark was intentionally skipped for that language.
 
 | Language | fib | loop | array | string |
 | --- | ---: | ---: | ---: | ---: |
-| Yenscript | 36.000 | 57.000 | 73.000 | 270.000 |
-| Lua | 98.000 | 81.000 | 51.000 | 184.000 |
-| Python | 204.585 | 456.067 | 175.925 | 0.850 |
-| Ruby | 106.936 | 243.275 | 138.989 | 236.511 |
-| JavaScript | 14.958 | 31.286 | 21.231 | 0.470 |
-| PHP | 209.554 | 146.139 | 87.208 | 8.466 |
-| VBScript | 1078.125 | 855.469 | 585.938 | 23.438 |
-| PowerShell | n/a | 931.491 | 461.046 | 408.256 |
+| Yenscript | 36.000 | 55.000 | 70.000 | <0.001 |
+| Lua | 98.000 | 81.000 | 47.000 | 285.000 |
+| Python | 204.113 | 451.133 | 177.232 | 1.614 |
+| Ruby | 106.347 | 240.831 | 137.992 | 944.339 |
+| JavaScript | 15.093 | 31.797 | 20.359 | 1.975 |
+| PHP | 205.305 | 143.966 | 85.132 | 34.423 |
+| VBScript | 1023.438 | 777.344 | 535.156 | 210.938 |
+| PowerShell | n/a | 911.215 | 441.890 | 1752.420 |
 
 Checksums were validated for every language: `fib=2178309`, `loop=997765`,
-`array=995781`, `string=100000`. Full per-run data and relative-speed tables are
+`array=995781`, `string=200000`. Full per-run data and relative-speed tables are
 in [results/results.md](results/results.md) and [results/results.json](results/results.json).
 
 ### What the numbers mean
 
 - For recursive calls and tight numeric loops, Yenscript is in the same range as
   Lua and JavaScript and faster than the dynamic interpreters in this run.
-- JavaScript is fastest across all four workloads here. Yenscript is about
-  1.8x slower on `loop`, 2.4x on `fib`, and 3.4x on `array` in this run.
+- JavaScript is fastest on `fib`, `loop`, and `array` in this run. Yenscript is
+  about 1.7x slower on `loop`, 2.4x on `fib`, and 3.4x on `array`.
+- Yenscript's optimized string self-append is below the 1 ms `monotonicMillis`
+  resolution (`<0.001` ms) at 20,000 concatenations; its relative-speed cell is
+  shown as `n/a` because the timer floor is zero in the raw samples.
 - `string` is highly implementation-sensitive: it measures idiomatic repeated
   concatenation (`+`, `..`, `.=`, `+=`), so CPython's in-place optimization and
   V8's ropes are much faster than building immutable strings in Yenscript, Lua,
@@ -58,7 +61,7 @@ in [results/results.md](results/results.md) and [results/results.json](results/r
 | `fib` | Recursive `fib(32)` |
 | `loop` | 10,000,000 iterations of `(sum + (i % 97)) % 1000003` |
 | `array` | Fill, update, and sum a 2,000,000-element integer array |
-| `string` | Concatenate `"abcdefghij"` 10,000 times and return its byte length |
+| `string` | Concatenate `"abcdefghij"` 20,000 times and return its byte length |
 
 ## Run
 

@@ -3,7 +3,7 @@
 const FIB_N = 32;
 const LOOP_N = 10000000;
 const ARRAY_N = 2000000;
-const STRING_N = 10000;
+const STRING_N = 20000;
 const PIECE = "abcdefghij";
 
 function fib(int $n): int {

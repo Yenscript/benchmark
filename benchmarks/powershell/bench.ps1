@@ -3,7 +3,7 @@ $ErrorActionPreference = "Stop"
 $FIB_N = 32
 $LOOP_N = 10000000
 $ARRAY_N = 2000000
-$STRING_N = 10000
+$STRING_N = 20000
 $PIECE = "abcdefghij"
 
 function Get-Fib([int]$n) {

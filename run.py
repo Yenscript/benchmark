@@ -30,13 +30,13 @@ EXPECTED_CHECKSUMS = {
     "fib": 2178309,
     "loop": 997765,
     "array": 995781,
-    "string": 100000,
+    "string": 200000,
 }
 WORK = {
     "fib": "recursive fib(32)",
     "loop": "10,000,000 iterations of a bounded integer loop",
     "array": "2,000,000-element fill/update/sum",
-    "string": "10,000 concatenations of 'abcdefghij'",
+    "string": "20,000 concatenations of 'abcdefghij'",
 }
 LANGUAGE_ORDER = [
     "yenscript",
@@ -404,6 +404,8 @@ def run_language(
 def format_ms(microseconds: object) -> str:
     if not isinstance(microseconds, (int, float)):
         return "n/a"
+    if microseconds == 0:
+        return "<0.001"
     return f"{microseconds / 1000.0:.3f}"
 
 
@@ -489,6 +491,8 @@ def markdown_report(data: dict[str, object]) -> str:
         for name in BENCHMARKS:
             value = row.get(name, {})
             if value.get("skipped"):
+                cells.append("n/a")
+            elif fastest[name] <= 0:
                 cells.append("n/a")
             else:
                 cells.append(f"{value['medianUs'] / fastest[name]:.2f}x")

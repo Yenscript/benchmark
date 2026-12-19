@@ -67,7 +67,7 @@ fn main() {
     report("array", arrayElapsed, arrayChecksum);
 
     started = os:monotonicMillis();
-    const stringChecksum: int = benchString(10000);
+    const stringChecksum: int = benchString(20000);
     const stringElapsed: int = os:monotonicMillis() - started;
     report("string", stringElapsed, stringChecksum);
 }
