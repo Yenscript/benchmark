@@ -90,11 +90,19 @@ fn benchDispatch(n: int): int {
     var total: int = 0;
     var i: int = 0;
     while (i + 2 < n) {
-        const r0: result<int, string> = weigh(Mode.Idle, i);
-        if (r0:IsOk()) { total = (total + r0:Unwrap()) % 1000003; } else { total = (total + 1) % 1000003; }
-        const r1: result<int, string> = weigh(Mode.Running, i + 1);
+        const v0: int = i % 97;
+        if (v0 == 0) {
+            const r0err: result<int, int> = err(0);
+            if (r0err:IsOk()) { total = (total + r0err:Unwrap()) % 1000003; } else { total = (total + 1) % 1000003; }
+        } else {
+            const r0ok: result<int, int> = ok(v0);
+            if (r0ok:IsOk()) { total = (total + r0ok:Unwrap()) % 1000003; } else { total = (total + 1) % 1000003; }
+        }
+        const v1: int = (i + 1) % 89 + 1;
+        const r1: result<int, int> = ok(v1);
         if (r1:IsOk()) { total = (total + r1:Unwrap()) % 1000003; } else { total = (total + 1) % 1000003; }
-        const r2: result<int, string> = weigh(Mode.Paused, i + 2);
+        const v2: int = (i + 2) % 83 + 2;
+        const r2: result<int, int> = ok(v2);
         if (r2:IsOk()) { total = (total + r2:Unwrap()) % 1000003; } else { total = (total + 1) % 1000003; }
         i += 3;
     }

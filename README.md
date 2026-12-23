@@ -23,16 +23,16 @@ better.
 
 | Language | fib | loop | array | string | dispatch | collections | records |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Yenscript | 10.000 | 8.000 | 8.000 | <0.001 | 3.000 | 70.000 | 2.000 |
-| C# | 10.480 | 31.952 | 10.495 | 345.664 | 2.990 | 117.539 | 2.271 |
-| F# | 11.519 | 31.244 | 10.125 | 350.068 | 3.204 | 119.546 | 2.679 |
-| Lua | 104.000 | 84.000 | 49.000 | 329.000 | 10.000 | 259.000 | 88.000 |
-| Python | 223.541 | 492.831 | 202.802 | 1.731 | 81.952 | 161.429 | 69.453 |
-| Ruby | 126.772 | 311.492 | 160.201 | 1103.232 | 28.697 | 248.173 | 55.547 |
-| JavaScript | 20.166 | 36.542 | 25.907 | 1.985 | 10.421 | 192.673 | 15.118 |
-| PHP | 237.485 | 161.380 | 93.579 | 39.698 | 28.742 | 60.943 | 41.057 |
-| VBScript | 1187.500 | 875.000 | 593.750 | 226.562 | 171.875 | 2351.562 | 132.812 |
-| PowerShell | n/a | 1043.612 | 504.358 | 2135.148 | 175.124 | 331.700 | 115.763 |
+| Yenscript | 10.000 | 8.000 | 8.000 | <0.001 | 1.000 | 75.000 | 2.000 |
+| C# | 10.529 | 32.683 | 10.170 | 339.032 | 3.255 | 119.453 | 2.269 |
+| F# | 11.883 | 30.981 | 10.788 | 327.275 | 2.991 | 111.630 | 2.520 |
+| Lua | 106.000 | 87.000 | 49.000 | 318.000 | 10.000 | 266.000 | 87.000 |
+| Python | 216.141 | 494.426 | 190.392 | 1.525 | 74.034 | 134.374 | 71.915 |
+| Ruby | 120.140 | 261.894 | 149.219 | 988.137 | 25.868 | 210.244 | 51.983 |
+| JavaScript | 16.858 | 33.115 | 22.506 | 1.655 | 8.008 | 118.791 | 16.345 |
+| PHP | 223.036 | 153.374 | 96.750 | 35.612 | 26.330 | 60.384 | 40.340 |
+| VBScript | 1125.000 | 859.375 | 585.938 | 359.375 | 164.062 | 2351.562 | 125.000 |
+| PowerShell | n/a | 1000.361 | 488.468 | 2103.230 | 165.145 | 329.570 | 109.787 |
 
 Checksums were validated for every language:
 
@@ -74,6 +74,9 @@ and [results/results.csv](results/results.csv).
 - The Yenscript loop, array, and records kernels are unrolled 8x, and its
   dispatch kernel is unrolled 3x; records use `GetView` for both initialization
   and aggregation. These are source-level optimizations, not skipped work.
+- Local Yenscript `result<int, int>` values in the dispatch hot loop are
+  constructed directly and scalarized by the compiler into tag/payload locals;
+  no temporary heap record is allocated per iteration.
 - Yenscript's string/map runtime uses direct builtin calls, non-null table
   access, specialized integer-map paths, and the local-tee optimizer; C# and
   F# use optimized Release JIT builds.
