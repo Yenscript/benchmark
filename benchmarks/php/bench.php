@@ -5,7 +5,7 @@ const LOOP_N = 10000000;
 const ARRAY_N = 2000000;
 const STRING_N = 20000;
 const DISPATCH_N = 200000;
-const COLLECTIONS_N = 200000;
+const COLLECTIONS_N = 100000;
 const RECORDS_N = 200000;
 const PIECE = "abcdefghij";
 const MODE_IDLE = 0;
@@ -77,14 +77,14 @@ function bench_dispatch(int $n): int {
 
 function bench_collections(int $n): int {
     $mapping = [];
-    for ($i = 0; $i < $n; $i++) $mapping[$i] = ($i * 7) % 1009;
+    for ($i = 0; $i < $n; $i++) $mapping["k" . $i] = ($i * 7) % 1009;
     $total = 0;
-    for ($i = 0; $i < $n; $i++) $total = ($total + $mapping[$i]) % 1000003;
+    for ($i = 0; $i < $n; $i++) $total = ($total + $mapping["k" . $i]) % 1000003;
     $seen = [];
-    for ($i = 0; $i < $n; $i++) $seen[($i * 13) % $n] = true;
-    for ($i = 0; $i < $n; $i++) if (isset($seen[$i])) $total = ($total + 1) % 1000003;
-    for ($i = 0; $i < $n; $i++) $mapping[$i] += 3;
-    for ($i = 0; $i < $n; $i++) $total = ($total + $mapping[$i]) % 1000003;
+    for ($i = 0; $i < $n; $i++) $seen["k" . $i] = true;
+    for ($i = 0; $i < $n; $i++) if (isset($seen["k" . $i])) $total = ($total + 1) % 1000003;
+    for ($i = 0; $i < $n; $i++) $mapping["k" . $i] += 3;
+    for ($i = 0; $i < $n; $i++) $total = ($total + $mapping["k" . $i]) % 1000003;
     return $total;
 }
 

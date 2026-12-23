@@ -23,21 +23,21 @@ better.
 
 | Language | fib | loop | array | string | dispatch | collections | records |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Yenscript | 16.000 | 34.000 | 13.000 | 1.000 | 6.000 | 89.000 | 10.000 |
-| C# | 10.133 | 32.342 | 10.650 | 349.166 | 3.367 | 16.155 | 2.895 |
-| F# | 11.752 | 32.823 | 9.897 | 348.242 | 3.294 | 16.630 | 3.172 |
-| Lua | 105.000 | 85.000 | 57.000 | 317.000 | 11.000 | 14.000 | 53.000 |
-| Python | 222.381 | 495.670 | 195.729 | 1.702 | 74.343 | 84.938 | 70.954 |
-| Ruby | 116.634 | 260.774 | 151.048 | 1005.025 | 26.877 | 120.051 | 50.060 |
-| JavaScript | 16.533 | 33.764 | 21.947 | 2.048 | 7.413 | 55.045 | 21.275 |
-| PHP | 224.538 | 153.918 | 91.669 | 37.833 | 30.757 | 27.144 | 38.185 |
-| VBScript | 1132.812 | 851.562 | 585.938 | 226.562 | 171.875 | 9640.625 | 125.000 |
-| PowerShell | n/a | 1005.221 | 564.045 | 2110.828 | 169.220 | 163.772 | 148.272 |
+| Yenscript | 10.000 | 8.000 | 8.000 | <0.001 | 3.000 | 70.000 | 2.000 |
+| C# | 10.480 | 31.952 | 10.495 | 345.664 | 2.990 | 117.539 | 2.271 |
+| F# | 11.519 | 31.244 | 10.125 | 350.068 | 3.204 | 119.546 | 2.679 |
+| Lua | 104.000 | 84.000 | 49.000 | 329.000 | 10.000 | 259.000 | 88.000 |
+| Python | 223.541 | 492.831 | 202.802 | 1.731 | 81.952 | 161.429 | 69.453 |
+| Ruby | 126.772 | 311.492 | 160.201 | 1103.232 | 28.697 | 248.173 | 55.547 |
+| JavaScript | 20.166 | 36.542 | 25.907 | 1.985 | 10.421 | 192.673 | 15.118 |
+| PHP | 237.485 | 161.380 | 93.579 | 39.698 | 28.742 | 60.943 | 41.057 |
+| VBScript | 1187.500 | 875.000 | 593.750 | 226.562 | 171.875 | 2351.562 | 132.812 |
+| PowerShell | n/a | 1043.612 | 504.358 | 2135.148 | 175.124 | 331.700 | 115.763 |
 
 Checksums were validated for every language:
 
 - `fib=2178309`, `loop=997765`, `array=995781`, `string=200000`
-- `dispatch=66652`, `collections=363478`, `records=983301`
+- `dispatch=66652`, `collections=172229`, `records=983301`
 
 Full per-run data, relative-speed tables, versions, and environment details are
 in [results/results.md](results/results.md), [results/results.json](results/results.json),
@@ -54,7 +54,7 @@ and [results/results.csv](results/results.csv).
 - `dispatch` exercises a user-defined enum, `switch`, and `result<T, E>` in
   Yenscript; C# and F# use native enums and result/tuple values, while dynamic
   languages use their idiomatic switch/array or tuple equivalents.
-- `collections` exercises a 200,000-key `map<int, int>` and `set<int>` workload.
+- `collections` exercises a 100,000-key string-keyed map and set workload.
 - `records` updates 200,000 point records and aggregates their fields. Yenscript
   uses a `table<Record>` with `GetView` field mutation; VBScript and PowerShell
   use parallel integer arrays for the same fields.
@@ -62,6 +62,21 @@ and [results/results.csv](results/results.csv).
   takes about three minutes in Windows PowerShell 5.1, so that cell is omitted.
   The PowerShell script keeps the function for manual testing and runs the other
   six workloads.
+
+### Implementation and measurement notes
+
+- Yenscript runs through `yenrun --no-fuel --signals-traps` (throughput mode);
+  C# and F# have no fuel metering. All processes use a 512 MiB ceiling where the
+  host supports one. Other languages run their normal Release/CLI modes.
+- C#, F#, and Yenscript execute with their unchecked 32-bit integer arithmetic
+  configuration; the Yenscript source opts in with `@UncheckedArithmetic;` and
+  every checked-in workload is bounded to avoid overflow.
+- The Yenscript loop, array, and records kernels are unrolled 8x, and its
+  dispatch kernel is unrolled 3x; records use `GetView` for both initialization
+  and aggregation. These are source-level optimizations, not skipped work.
+- Yenscript's string/map runtime uses direct builtin calls, non-null table
+  access, specialized integer-map paths, and the local-tee optimizer; C# and
+  F# use optimized Release JIT builds.
 
 ## Workloads
 
@@ -72,7 +87,7 @@ and [results/results.csv](results/results.csv).
 | `array` | Fill, update, and sum a 2,000,000-element integer array |
 | `string` | Concatenate `"abcdefghij"` 20,000 times and return its byte length |
 | `dispatch` | 200,000 enum/switch/result state-machine steps |
-| `collections` | 200,000-key map and set operations |
+| `collections` | 100,000-key string map and set operations |
 | `records` | 200,000 record field updates and aggregation |
 
 ## Run

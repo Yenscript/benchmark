@@ -9,7 +9,7 @@ let loopN = 10_000_000
 let arrayN = 2_000_000
 let stringN = 20_000
 let dispatchN = 200_000
-let collectionsN = 200_000
+let collectionsN = 100_000
 let recordsN = 200_000
 let piece = "abcdefghij"
 let modulo = 1_000_003
@@ -80,21 +80,21 @@ let benchDispatch n =
     total
 
 let benchCollections n =
-    let mapping = Dictionary<int, int>()
+    let mapping = Dictionary<string, int>()
     for i in 0 .. n - 1 do
-        mapping[i] <- (i * 7) % 1009
+        mapping["k" + string i] <- (i * 7) % 1009
     let mutable total = 0
     for i in 0 .. n - 1 do
-        total <- (total + mapping[i]) % modulo
-    let seen = HashSet<int>()
+        total <- (total + mapping["k" + string i]) % modulo
+    let seen = HashSet<string>()
     for i in 0 .. n - 1 do
-        seen.Add((i * 13) % n) |> ignore
+        seen.Add("k" + string i) |> ignore
     for i in 0 .. n - 1 do
-        if seen.Contains(i) then total <- (total + 1) % modulo
+        if seen.Contains("k" + string i) then total <- (total + 1) % modulo
     for i in 0 .. n - 1 do
-        mapping[i] <- mapping[i] + 3
+        mapping["k" + string i] <- mapping["k" + string i] + 3
     for i in 0 .. n - 1 do
-        total <- (total + mapping[i]) % modulo
+        total <- (total + mapping["k" + string i]) % modulo
     total
 
 let benchRecords n =

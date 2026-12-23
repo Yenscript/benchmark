@@ -5,7 +5,7 @@ Const LOOP_N = 10000000
 Const ARRAY_N = 2000000
 Const STRING_N = 20000
 Const DISPATCH_N = 200000
-Const COLLECTIONS_N = 200000
+Const COLLECTIONS_N = 100000
 Const RECORDS_N = 200000
 Const PIECE = "abcdefghij"
 Const MODE_IDLE = 0
@@ -91,24 +91,24 @@ Function BenchCollections(n)
     Dim mapping, seen, total, i
     Set mapping = CreateObject("Scripting.Dictionary")
     For i = 0 To n - 1
-        mapping(i) = (i * 7) Mod 1009
+        mapping("k" & i) = (i * 7) Mod 1009
     Next
     total = 0
     For i = 0 To n - 1
-        total = (total + mapping(i)) Mod 1000003
+        total = (total + mapping("k" & i)) Mod 1000003
     Next
     Set seen = CreateObject("Scripting.Dictionary")
     For i = 0 To n - 1
-        seen((i * 13) Mod n) = True
+        seen("k" & i) = True
     Next
     For i = 0 To n - 1
-        If seen.Exists(i) Then total = (total + 1) Mod 1000003
+        If seen.Exists("k" & i) Then total = (total + 1) Mod 1000003
     Next
     For i = 0 To n - 1
-        mapping(i) = mapping(i) + 3
+        mapping("k" & i) = mapping("k" & i) + 3
     Next
     For i = 0 To n - 1
-        total = (total + mapping(i)) Mod 1000003
+        total = (total + mapping("k" & i)) Mod 1000003
     Next
     BenchCollections = total
 End Function

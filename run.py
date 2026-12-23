@@ -40,7 +40,7 @@ EXPECTED_CHECKSUMS = {
     "array": 995781,
     "string": 200000,
     "dispatch": 66652,
-    "collections": 363478,
+    "collections": 172229,
     "records": 983301,
 }
 WORK = {
@@ -49,7 +49,7 @@ WORK = {
     "array": "2,000,000-element fill/update/sum",
     "string": "20,000 concatenations of 'abcdefghij'",
     "dispatch": "200,000 enum/switch/result state-machine steps",
-    "collections": "200,000-key map and set operations",
+    "collections": "100,000-key string map and set operations",
     "records": "200,000 record field updates and aggregation",
 }
 LANGUAGE_ORDER = [
@@ -394,7 +394,15 @@ def languages(args: argparse.Namespace) -> list[Language]:
                 "yenscript",
                 "Yenscript",
                 ys_source,
-                [yenrun, "run", str(wasm), "--fuel", "50000000000", "--max-memory-mib", "256"],
+                [
+                    yenrun,
+                    "run",
+                    str(wasm),
+                    "--no-fuel",
+                    "--signals-traps",
+                    "--max-memory-mib",
+                    "512",
+                ],
                 [yenrun, "--version"],
                 set(),
                 yenrun,

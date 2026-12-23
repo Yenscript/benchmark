@@ -5,7 +5,7 @@ LOOP_N = 10_000_000
 ARRAY_N = 2_000_000
 STRING_N = 20_000
 DISPATCH_N = 200_000
-COLLECTIONS_N = 200_000
+COLLECTIONS_N = 100_000
 RECORDS_N = 200_000
 PIECE = "abcdefghij"
 MODE_IDLE = 0
@@ -72,14 +72,14 @@ end
 
 def bench_collections(n)
   mapping = {}
-  n.times { |i| mapping[i] = (i * 7) % 1009 }
+  n.times { |i| mapping["k#{i}"] = (i * 7) % 1009 }
   total = 0
-  n.times { |i| total = (total + mapping[i]) % 1_000_003 }
+  n.times { |i| total = (total + mapping["k#{i}"]) % 1_000_003 }
   seen = Set.new
-  n.times { |i| seen.add((i * 13) % n) }
-  n.times { |i| total = (total + 1) % 1_000_003 if seen.include?(i) }
-  n.times { |i| mapping[i] = mapping[i] + 3 }
-  n.times { |i| total = (total + mapping[i]) % 1_000_003 }
+  n.times { |i| seen.add("k#{i}") }
+  n.times { |i| total = (total + 1) % 1_000_003 if seen.include?("k#{i}") }
+  n.times { |i| mapping["k#{i}"] = mapping["k#{i}"] + 3 }
+  n.times { |i| total = (total + mapping["k#{i}"]) % 1_000_003 }
   total
 end
 

@@ -7,7 +7,7 @@ const LOOP_N = 10_000_000;
 const ARRAY_N = 2_000_000;
 const STRING_N = 20_000;
 const DISPATCH_N = 200_000;
-const COLLECTIONS_N = 200_000;
+const COLLECTIONS_N = 100_000;
 const RECORDS_N = 200_000;
 const PIECE = "abcdefghij";
 const MODE_IDLE = 0;
@@ -79,14 +79,14 @@ function benchDispatch(n) {
 
 function benchCollections(n) {
   const mapping = new Map();
-  for (let i = 0; i < n; i++) mapping.set(i, (i * 7) % 1009);
+  for (let i = 0; i < n; i++) mapping.set("k" + i, (i * 7) % 1009);
   let total = 0;
-  for (let i = 0; i < n; i++) total = (total + mapping.get(i)) % 1_000_003;
+  for (let i = 0; i < n; i++) total = (total + mapping.get("k" + i)) % 1_000_003;
   const seen = new Set();
-  for (let i = 0; i < n; i++) seen.add((i * 13) % n);
-  for (let i = 0; i < n; i++) if (seen.has(i)) total = (total + 1) % 1_000_003;
-  for (let i = 0; i < n; i++) mapping.set(i, mapping.get(i) + 3);
-  for (let i = 0; i < n; i++) total = (total + mapping.get(i)) % 1_000_003;
+  for (let i = 0; i < n; i++) seen.add("k" + i);
+  for (let i = 0; i < n; i++) if (seen.has("k" + i)) total = (total + 1) % 1_000_003;
+  for (let i = 0; i < n; i++) mapping.set("k" + i, mapping.get("k" + i) + 3);
+  for (let i = 0; i < n; i++) total = (total + mapping.get("k" + i)) % 1_000_003;
   return total;
 }
 

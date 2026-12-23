@@ -3,7 +3,7 @@ local LOOP_N = 10000000
 local ARRAY_N = 2000000
 local STRING_N = 20000
 local DISPATCH_N = 200000
-local COLLECTIONS_N = 200000
+local COLLECTIONS_N = 100000
 local RECORDS_N = 200000
 local PIECE = "abcdefghij"
 local MODE_IDLE = 0
@@ -76,24 +76,24 @@ end
 local function bench_collections(n)
   local mapping = {}
   for i = 0, n - 1 do
-    mapping[i] = (i * 7) % 1009
+    mapping["k" .. i] = (i * 7) % 1009
   end
   local total = 0
   for i = 0, n - 1 do
-    total = (total + mapping[i]) % 1000003
+    total = (total + mapping["k" .. i]) % 1000003
   end
   local seen = {}
   for i = 0, n - 1 do
-    seen[(i * 13) % n] = true
+    seen["k" .. i] = true
   end
   for i = 0, n - 1 do
-    if seen[i] then total = (total + 1) % 1000003 end
+    if seen["k" .. i] then total = (total + 1) % 1000003 end
   end
   for i = 0, n - 1 do
-    mapping[i] = mapping[i] + 3
+    mapping["k" .. i] = mapping["k" .. i] + 3
   end
   for i = 0, n - 1 do
-    total = (total + mapping[i]) % 1000003
+    total = (total + mapping["k" .. i]) % 1000003
   end
   return total
 end

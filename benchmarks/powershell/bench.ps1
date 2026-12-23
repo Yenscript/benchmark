@@ -5,7 +5,7 @@ $LOOP_N = 10000000
 $ARRAY_N = 2000000
 $STRING_N = 20000
 $DISPATCH_N = 200000
-$COLLECTIONS_N = 200000
+$COLLECTIONS_N = 100000
 $RECORDS_N = 200000
 $PIECE = "abcdefghij"
 
@@ -64,26 +64,26 @@ function Invoke-BenchDispatch([int]$n) {
 }
 
 function Invoke-BenchCollections([int]$n) {
-    $mapping = [System.Collections.Generic.Dictionary[int,int]]::new()
+    $mapping = [System.Collections.Generic.Dictionary[string,int]]::new()
     for ([int]$i = 0; $i -lt $n; $i++) {
-        $mapping[$i] = ($i * 7) % 1009
+        $mapping["k$i"] = ($i * 7) % 1009
     }
     [int]$total = 0
     for ([int]$i = 0; $i -lt $n; $i++) {
-        $total = ($total + $mapping[$i]) % 1000003
+        $total = ($total + $mapping["k$i"]) % 1000003
     }
-    $seen = [System.Collections.Generic.HashSet[int]]::new()
+    $seen = [System.Collections.Generic.HashSet[string]]::new()
     for ([int]$i = 0; $i -lt $n; $i++) {
-        [void]$seen.Add(($i * 13) % $n)
-    }
-    for ([int]$i = 0; $i -lt $n; $i++) {
-        if ($seen.Contains($i)) { $total = ($total + 1) % 1000003 }
+        [void]$seen.Add("k$i")
     }
     for ([int]$i = 0; $i -lt $n; $i++) {
-        $mapping[$i] = $mapping[$i] + 3
+        if ($seen.Contains("k$i")) { $total = ($total + 1) % 1000003 }
     }
     for ([int]$i = 0; $i -lt $n; $i++) {
-        $total = ($total + $mapping[$i]) % 1000003
+        $mapping["k$i"] = $mapping["k$i"] + 3
+    }
+    for ([int]$i = 0; $i -lt $n; $i++) {
+        $total = ($total + $mapping["k$i"]) % 1000003
     }
     return $total
 }

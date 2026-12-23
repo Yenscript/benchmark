@@ -6,7 +6,7 @@ LOOP_N = 10_000_000
 ARRAY_N = 2_000_000
 STRING_N = 20_000
 DISPATCH_N = 200_000
-COLLECTIONS_N = 200_000
+COLLECTIONS_N = 100_000
 RECORDS_N = 200_000
 PIECE = "abcdefghij"
 
@@ -75,20 +75,21 @@ def bench_dispatch(n):
 def bench_collections(n):
     mapping = {}
     for i in range(n):
-        mapping[i] = (i * 7) % 1009
+        mapping["k" + str(i)] = (i * 7) % 1009
     total = 0
     for i in range(n):
-        total = (total + mapping[i]) % 1000003
+        total = (total + mapping["k" + str(i)]) % 1000003
     seen = set()
     for i in range(n):
-        seen.add((i * 13) % n)
+        seen.add("k" + str(i))
     for i in range(n):
-        if i in seen:
+        if "k" + str(i) in seen:
             total = (total + 1) % 1000003
     for i in range(n):
-        mapping[i] = mapping[i] + 3
+        key = "k" + str(i)
+        mapping[key] = mapping[key] + 3
     for i in range(n):
-        total = (total + mapping[i]) % 1000003
+        total = (total + mapping["k" + str(i)]) % 1000003
     return total
 
 

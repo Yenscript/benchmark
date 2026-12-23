@@ -9,7 +9,7 @@ internal static class Program
     private const int ArrayN = 2_000_000;
     private const int StringN = 20_000;
     private const int DispatchN = 200_000;
-    private const int CollectionsN = 200_000;
+    private const int CollectionsN = 100_000;
     private const int RecordsN = 200_000;
     private const string Piece = "abcdefghij";
     private const int Mod = 1_000_003;
@@ -114,24 +114,26 @@ internal static class Program
 
     private static int BenchCollections(int n)
     {
-        var mapping = new Dictionary<int, int>();
+        var mapping = new Dictionary<string, int>();
         for (var i = 0; i < n; i += 1)
-            mapping[i] = (i * 7) % 1009;
+            mapping["k" + i.ToString(System.Globalization.CultureInfo.InvariantCulture)] = (i * 7) % 1009;
 
         var total = 0;
         for (var i = 0; i < n; i += 1)
-            total = (total + mapping[i]) % Mod;
+            total = (total + mapping["k" + i.ToString(System.Globalization.CultureInfo.InvariantCulture)]) % Mod;
 
-        var seen = new HashSet<int>();
+        var seen = new HashSet<string>();
         for (var i = 0; i < n; i += 1)
-            seen.Add((i * 13) % n);
+            seen.Add("k" + i.ToString(System.Globalization.CultureInfo.InvariantCulture));
         for (var i = 0; i < n; i += 1)
-            if (seen.Contains(i)) total = (total + 1) % Mod;
+            if (seen.Contains("k" + i.ToString(System.Globalization.CultureInfo.InvariantCulture)))
+                total = (total + 1) % Mod;
 
         for (var i = 0; i < n; i += 1)
-            mapping[i] = mapping[i] + 3;
+            mapping["k" + i.ToString(System.Globalization.CultureInfo.InvariantCulture)] =
+                mapping["k" + i.ToString(System.Globalization.CultureInfo.InvariantCulture)] + 3;
         for (var i = 0; i < n; i += 1)
-            total = (total + mapping[i]) % Mod;
+            total = (total + mapping["k" + i.ToString(System.Globalization.CultureInfo.InvariantCulture)]) % Mod;
         return total;
     }
 
