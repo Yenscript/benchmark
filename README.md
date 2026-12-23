@@ -1,62 +1,67 @@
 # Yenscript benchmarks
 
-Cross-language microbenchmarks comparing Yenscript with Lua, Python, Ruby,
-JavaScript, PHP, VBScript, and Windows PowerShell.
+Cross-language microbenchmarks comparing Yenscript with C#, F#, Lua, Python,
+Ruby, JavaScript, PHP, VBScript, and Windows PowerShell.
 
 The benchmark scripts are deliberately small and self-contained. They use only
-standard libraries and measure work inside each process, excluding interpreter
-startup. The same four workloads and checksums are used in every language.
+standard libraries or built-in runtime features and measure work inside each
+process, excluding interpreter startup. The same workloads and checksums are
+used in every language.
 
 ## Results
 
-Measured on 2026-12-19 on:
+Measured on 2026-12-23 on:
 
 - Windows 10 (10.0.19045), x64
 - Intel Core i5-12450H, 12 logical CPUs
-- Yenscript compiler 0.1.0 via Yenrun 0.1.0 (Wasmtime 50.0.1)
-- Lua 5.5.0, Python 3.12.8, Ruby 4.0.9, Node.js 20.17.0, PHP 8.5.12,
-  Windows Script Host 5.812, Windows PowerShell 5.1
+- Yenscript compiler 0.1.0 via Yenrun 0.1.0 (Wasmtime)
+- .NET SDK 10.0.402 (C# and F#), Lua 5.5.0, Python 3.12.8, Ruby 4.0.9,
+  Node.js 20.17.0, PHP 8.5.12, Windows Script Host 5.812, Windows PowerShell 5.1
 
 Median of 3 measured runs after 1 warmup run. Times are milliseconds; lower is
-better. `n/a` means the benchmark was intentionally skipped for that language.
+better.
 
-| Language | fib | loop | array | string |
-| --- | ---: | ---: | ---: | ---: |
-| Yenscript | 16.000 | 34.000 | 14.000 | <0.001 |
-| Lua | 109.000 | 92.000 | 54.000 | 339.000 |
-| Python | 238.964 | 517.499 | 206.455 | 1.800 |
-| Ruby | 123.478 | 339.946 | 174.802 | 1085.008 |
-| JavaScript | 17.167 | 34.002 | 23.186 | 2.278 |
-| PHP | 234.606 | 161.420 | 98.107 | 35.850 |
-| VBScript | 1128.906 | 808.594 | 570.312 | 292.969 |
-| PowerShell | n/a | 968.641 | 473.732 | 1952.201 |
+| Language | fib | loop | array | string | dispatch | collections | records |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Yenscript | 16.000 | 34.000 | 13.000 | 1.000 | 6.000 | 89.000 | 10.000 |
+| C# | 10.133 | 32.342 | 10.650 | 349.166 | 3.367 | 16.155 | 2.895 |
+| F# | 11.752 | 32.823 | 9.897 | 348.242 | 3.294 | 16.630 | 3.172 |
+| Lua | 105.000 | 85.000 | 57.000 | 317.000 | 11.000 | 14.000 | 53.000 |
+| Python | 222.381 | 495.670 | 195.729 | 1.702 | 74.343 | 84.938 | 70.954 |
+| Ruby | 116.634 | 260.774 | 151.048 | 1005.025 | 26.877 | 120.051 | 50.060 |
+| JavaScript | 16.533 | 33.764 | 21.947 | 2.048 | 7.413 | 55.045 | 21.275 |
+| PHP | 224.538 | 153.918 | 91.669 | 37.833 | 30.757 | 27.144 | 38.185 |
+| VBScript | 1132.812 | 851.562 | 585.938 | 226.562 | 171.875 | 9640.625 | 125.000 |
+| PowerShell | n/a | 1005.221 | 564.045 | 2110.828 | 169.220 | 163.772 | 148.272 |
 
-Checksums were validated for every language: `fib=2178309`, `loop=997765`,
-`array=995781`, `string=200000`. Full per-run data and relative-speed tables are
-in [results/results.md](results/results.md) and [results/results.json](results/results.json).
+Checksums were validated for every language:
+
+- `fib=2178309`, `loop=997765`, `array=995781`, `string=200000`
+- `dispatch=66652`, `collections=363478`, `records=983301`
+
+Full per-run data, relative-speed tables, versions, and environment details are
+in [results/results.md](results/results.md), [results/results.json](results/results.json),
+and [results/results.csv](results/results.csv).
 
 ### What the numbers mean
 
-- For recursive calls and tight numeric loops, Yenscript is in the same range as
-  Lua and JavaScript and faster than the dynamic interpreters in this run.
-- In this run Yenscript has the lowest median for all four workloads: it is
-  tied with JavaScript on `loop`, slightly faster on `fib`, and faster on
-  `array`; its `string` median is below the 1 ms timer resolution. Other
-  runtimes can also fluctuate with host load, so compare medians from the same
-  run.
-- Yenscript's optimized string self-append is fastest in this run (1.000 ms at
-  20,000 concatenations versus 1.691 ms for JavaScript). Sub-millisecond values
-  are near the `monotonicMillis` timer floor, so compare those results
-  directionally.
-- `string` is highly implementation-sensitive: it measures idiomatic repeated
-  concatenation (`+`, `..`, `.=`, `+=`), so CPython's in-place optimization and
-  V8's ropes are much faster than building immutable strings in Yenscript, Lua,
-  Ruby, PHP, or PowerShell. It is not a general string-processing benchmark.
+- This is a suite of microbenchmarks, not a general-purpose language ranking.
+  Results vary with CPU load, runtime builds, and implementation choices.
+- `string` measures idiomatic repeated concatenation (`+`, `..`, `.=`, `+=`).
+  Yenscript's automatic-ownership self-append reuses capacity; C#, F#, and many
+  dynamic languages build immutable concatenation chains. This is why the
+  `string` column is not representative of general string processing.
+- `dispatch` exercises a user-defined enum, `switch`, and `result<T, E>` in
+  Yenscript; C# and F# use native enums and result/tuple values, while dynamic
+  languages use their idiomatic switch/array or tuple equivalents.
+- `collections` exercises a 200,000-key `map<int, int>` and `set<int>` workload.
+- `records` updates 200,000 point records and aggregates their fields. Yenscript
+  uses a `table<Record>` with `GetView` field mutation; VBScript and PowerShell
+  use parallel integer arrays for the same fields.
 - PowerShell's recursive function-call path is exceptionally slow: `fib(32)`
   takes about three minutes in Windows PowerShell 5.1, so that cell is omitted.
-  The PowerShell script keeps the function for manual testing.
-- These are microbenchmarks, not a general-purpose language comparison.
-  Results vary with CPU load, runtime builds, and the benchmark implementation.
+  The PowerShell script keeps the function for manual testing and runs the other
+  six workloads.
 
 ## Workloads
 
@@ -66,12 +71,16 @@ in [results/results.md](results/results.md) and [results/results.json](results/r
 | `loop` | 10,000,000 iterations of `(sum + (i % 97)) % 1000003` |
 | `array` | Fill, update, and sum a 2,000,000-element integer array |
 | `string` | Concatenate `"abcdefghij"` 20,000 times and return its byte length |
+| `dispatch` | 200,000 enum/switch/result state-machine steps |
+| `collections` | 200,000-key map and set operations |
+| `records` | 200,000 record field updates and aggregation |
 
 ## Run
 
 Requirements: Python 3.10+ for the harness, plus whichever runtimes you want to
-compare. Yenscript is compiled from source when `yenscriptc.exe` and `yenrun.exe`
-are found in a sibling `Yenscript/dist` directory, or via explicit paths.
+compare. C# and F# require the .NET 10 SDK and are built automatically. Yenscript
+is compiled from source when `yenscriptc.exe` and `yenrun.exe` are found in a
+sibling `Yenscript/dist` directory, or via explicit paths.
 
 ```sh
 python run.py --runs 3 --warmup 1
@@ -99,6 +108,8 @@ workload, just as an application would.
 ```text
 run.py                          cross-language harness and report generator
 benchmarks/yenscript/bench.ys   Yenscript implementation
+benchmarks/csharp/               C# project and source
+benchmarks/fsharp/              F# project and source
 benchmarks/lua/bench.lua
 benchmarks/python/bench.py
 benchmarks/ruby/bench.rb

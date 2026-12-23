@@ -1,6 +1,6 @@
 # Yenscript benchmark results
 
-Generated: 2026-12-19T13:01:10.109842+00:00
+Generated: 2026-12-23T16:17:01.935311+00:00
 
 Host: 12th Gen Intel(R) Core(TM) i5-12450H; Windows-10-10.0.19045-SP0; 12 logical CPUs
 
@@ -9,22 +9,26 @@ Times are milliseconds; lower is better. `n/a` means the benchmark was intention
 
 ## Median time (ms)
 
-| Language | fib | loop | array | string |
-| --- | ---: | ---: | ---: | ---: |
-| Yenscript | 16.000 | 34.000 | 14.000 | <0.001 |
-| Lua | 109.000 | 92.000 | 54.000 | 339.000 |
-| Python | 238.964 | 517.499 | 206.455 | 1.800 |
-| Ruby | 123.478 | 339.946 | 174.802 | 1085.008 |
-| JavaScript | 17.167 | 34.002 | 23.186 | 2.278 |
-| PHP | 234.606 | 161.420 | 98.107 | 35.850 |
-| VBScript | 1128.906 | 808.594 | 570.312 | 292.969 |
-| PowerShell | n/a | 968.641 | 473.732 | 1952.201 |
+| Language | fib | loop | array | string | dispatch | collections | records |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Yenscript | 16.000 | 34.000 | 13.000 | 1.000 | 6.000 | 89.000 | 10.000 |
+| C# | 10.133 | 32.342 | 10.650 | 349.166 | 3.367 | 16.155 | 2.895 |
+| F# | 11.752 | 32.823 | 9.897 | 348.242 | 3.294 | 16.630 | 3.172 |
+| Lua | 105.000 | 85.000 | 57.000 | 317.000 | 11.000 | 14.000 | 53.000 |
+| Python | 222.381 | 495.670 | 195.729 | 1.702 | 74.343 | 84.938 | 70.954 |
+| Ruby | 116.634 | 260.774 | 151.048 | 1005.025 | 26.877 | 120.051 | 50.060 |
+| JavaScript | 16.533 | 33.764 | 21.947 | 2.048 | 7.413 | 55.045 | 21.275 |
+| PHP | 224.538 | 153.918 | 91.669 | 37.833 | 30.757 | 27.144 | 38.185 |
+| VBScript | 1132.812 | 851.562 | 585.938 | 226.562 | 171.875 | 9640.625 | 125.000 |
+| PowerShell | n/a | 1005.221 | 564.045 | 2110.828 | 169.220 | 163.772 | 148.272 |
 
 ## Versions
 
 | Language | Version |
 | --- | --- |
 | Yenscript | yenrun 0.1.0 |
+| C# | 10.0.402 |
+| F# | 10.0.402 |
 | Lua | Lua 5.5.0  Copyright (C) 1994-2025 Lua.org, PUC-Rio |
 | Python | Python 3.12.8 |
 | Ruby | ruby 4.0.9 (2026-10-23 revision 3e93b23afc) +PRISM [x64-mingw-ucrt] |
@@ -37,16 +41,18 @@ Times are milliseconds; lower is better. `n/a` means the benchmark was intention
 
 Each cell is the language's median divided by the fastest median among languages that ran the benchmark in this run. Lower is better.
 
-| Language | fib | loop | array | string |
-| --- | ---: | ---: | ---: | ---: |
-| Yenscript | 1.00x | 1.00x | 1.00x | n/a |
-| Lua | 6.81x | 2.71x | 3.86x | n/a |
-| Python | 14.94x | 15.22x | 14.75x | n/a |
-| Ruby | 7.72x | 10.00x | 12.49x | n/a |
-| JavaScript | 1.07x | 1.00x | 1.66x | n/a |
-| PHP | 14.66x | 4.75x | 7.01x | n/a |
-| VBScript | 70.56x | 23.78x | 40.74x | n/a |
-| PowerShell | n/a | 28.49x | 33.84x | n/a |
+| Language | fib | loop | array | string | dispatch | collections | records |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Yenscript | 1.58x | 1.05x | 1.31x | 1.00x | 1.82x | 6.36x | 3.45x |
+| C# | 1.00x | 1.00x | 1.08x | 349.17x | 1.02x | 1.15x | 1.00x |
+| F# | 1.16x | 1.01x | 1.00x | 348.24x | 1.00x | 1.19x | 1.10x |
+| Lua | 10.36x | 2.63x | 5.76x | 317.00x | 3.34x | 1.00x | 18.31x |
+| Python | 21.95x | 15.33x | 19.78x | 1.70x | 22.57x | 6.07x | 24.51x |
+| Ruby | 11.51x | 8.06x | 15.26x | 1005.02x | 8.16x | 8.58x | 17.29x |
+| JavaScript | 1.63x | 1.04x | 2.22x | 2.05x | 2.25x | 3.93x | 7.35x |
+| PHP | 22.16x | 4.76x | 9.26x | 37.83x | 9.34x | 1.94x | 13.19x |
+| VBScript | 111.79x | 26.33x | 59.20x | 226.56x | 52.18x | 688.62x | 43.18x |
+| PowerShell | n/a | 31.08x | 56.99x | 2110.83x | 51.37x | 11.70x | 51.22x |
 
 ## Workloads
 
@@ -54,10 +60,13 @@ Each cell is the language's median divided by the fastest median among languages
 - `loop`: 10,000,000 iterations of a bounded integer loop.
 - `array`: 2,000,000-element fill/update/sum.
 - `string`: 20,000 concatenations of 'abcdefghij'.
+- `dispatch`: 200,000 enum/switch/result state-machine steps.
+- `collections`: 200,000-key map and set operations.
+- `records`: 200,000 record field updates and aggregation.
 
-Checksums were validated for every language: `fib=2178309`, `loop=997765`, `array=995781`, `string=200000`.
+Checksums were validated for every language: `fib=2178309`, `loop=997765`, `array=995781`, `string=200000`, `dispatch=66652`, `collections=363478`, `records=983301`.
 
-PowerShell's recursive function-call path is exceptionally slow: `fib(32)` takes about three minutes in Windows PowerShell 5.1, so it is omitted from the comparable suite. The PowerShell script keeps the function for manual testing but runs the other three workloads.
+PowerShell's recursive function-call path is exceptionally slow: `fib(32)` takes about three minutes in Windows PowerShell 5.1, so it is omitted from the comparable suite. The PowerShell script keeps the function for manual testing but runs the other six workloads.
 
 ## Reproduce
 

@@ -25,21 +25,37 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
-BENCHMARKS = ("fib", "loop", "array", "string")
+BENCHMARKS = (
+    "fib",
+    "loop",
+    "array",
+    "string",
+    "dispatch",
+    "collections",
+    "records",
+)
 EXPECTED_CHECKSUMS = {
     "fib": 2178309,
     "loop": 997765,
     "array": 995781,
     "string": 200000,
+    "dispatch": 66652,
+    "collections": 363478,
+    "records": 983301,
 }
 WORK = {
     "fib": "recursive fib(32)",
     "loop": "10,000,000 iterations of a bounded integer loop",
     "array": "2,000,000-element fill/update/sum",
     "string": "20,000 concatenations of 'abcdefghij'",
+    "dispatch": "200,000 enum/switch/result state-machine steps",
+    "collections": "200,000-key map and set operations",
+    "records": "200,000 record field updates and aggregation",
 }
 LANGUAGE_ORDER = [
     "yenscript",
+    "csharp",
+    "fsharp",
     "lua",
     "python",
     "ruby",
@@ -164,6 +180,42 @@ def host_info() -> dict[str, object]:
     return info
 
 
+def build_dotnet_benchmark(
+    dotnet: str, project: Path, output_dir: Path, assembly: str
+) -> Path:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    dll = output_dir / (assembly + ".dll")
+    sources = [project] + list(project.parent.glob("*.cs")) + list(project.parent.glob("*.fs"))
+    if dll.is_file() and all(
+        source.stat().st_mtime <= dll.stat().st_mtime for source in sources
+    ):
+        return dll
+    completed = subprocess.run(
+        [
+            dotnet,
+            "build",
+            str(project),
+            "-c",
+            "Release",
+            "-o",
+            str(output_dir),
+            "--nologo",
+            "--verbosity",
+            "quiet",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        errors="replace",
+        timeout=300,
+    )
+    if completed.returncode != 0 or not dll.is_file():
+        raise RuntimeError(
+            f"Failed to build {project}:\n{completed.stdout}\n{completed.stderr}"
+        )
+    return dll
+
+
 def languages(args: argparse.Namespace) -> list[Language]:
     result: list[Language] = []
     user_home = Path.home()
@@ -276,6 +328,44 @@ def languages(args: argparse.Namespace) -> list[Language]:
                 ],
                 LANGUAGE_SKIPS.get("powershell", set()),
                 powershell,
+            )
+        )
+    dotnet = which_or("dotnet")
+    if dotnet:
+        csharp_source = ROOT / "benchmarks" / "csharp" / "Program.cs"
+        csharp_dll = build_dotnet_benchmark(
+            dotnet,
+            ROOT / "benchmarks" / "csharp" / "Bench.csproj",
+            ROOT / "build" / "csharp",
+            "Bench",
+        )
+        result.append(
+            Language(
+                "csharp",
+                "C#",
+                csharp_source,
+                [dotnet, str(csharp_dll)],
+                [dotnet, "--version"],
+                set(),
+                dotnet,
+            )
+        )
+        fsharp_source = ROOT / "benchmarks" / "fsharp" / "Program.fs"
+        fsharp_dll = build_dotnet_benchmark(
+            dotnet,
+            ROOT / "benchmarks" / "fsharp" / "Bench.fsproj",
+            ROOT / "build" / "fsharp",
+            "BenchFSharp",
+        )
+        result.append(
+            Language(
+                "fsharp",
+                "F#",
+                fsharp_source,
+                [dotnet, str(fsharp_dll)],
+                [dotnet, "--version"],
+                set(),
+                dotnet,
             )
         )
     yenscriptc = find_yenscript_tool("yenscriptc.exe", args.yenscriptc)
@@ -435,8 +525,8 @@ def markdown_report(data: dict[str, object]) -> str:
         "",
         "## Median time (ms)",
         "",
-        "| Language | fib | loop | array | string |",
-        "| --- | ---: | ---: | ---: | ---: |",
+        "| Language | " + " | ".join(BENCHMARKS) + " |",
+        "| --- | " + " | ".join(["---:"] * len(BENCHMARKS)) + " |",
     ]
     for key in LANGUAGE_ORDER:
         if key not in results:
@@ -470,8 +560,8 @@ def markdown_report(data: dict[str, object]) -> str:
             "Each cell is the language's median divided by the fastest median among "
             "languages that ran the benchmark in this run. Lower is better.",
             "",
-            "| Language | fib | loop | array | string |",
-            "| --- | ---: | ---: | ---: | ---: |",
+            "| Language | " + " | ".join(BENCHMARKS) + " |",
+            "| --- | " + " | ".join(["---:"] * len(BENCHMARKS)) + " |",
         ]
     )
     fastest: dict[str, int] = {}
@@ -517,7 +607,7 @@ def markdown_report(data: dict[str, object]) -> str:
             "PowerShell's recursive function-call path is exceptionally slow: "
             "`fib(32)` takes about three minutes in Windows PowerShell 5.1, so it is "
             "omitted from the comparable suite. The PowerShell script keeps the "
-            "function for manual testing but runs the other three workloads.",
+            "function for manual testing but runs the other six workloads.",
             "",
             "## Reproduce",
             "",

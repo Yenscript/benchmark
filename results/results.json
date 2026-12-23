@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-19T13:01:10.109842+00:00",
+  "generatedAtUtc": "2026-12-23T16:17:01.935311+00:00",
   "host": {
     "os": "Windows-10-10.0.19045-SP0",
     "machine": "AMD64",
@@ -17,6 +17,18 @@
       "binary": "E:\\Repos\\Yenscript\\dist\\yenrun.exe",
       "source": "benchmarks\\yenscript\\bench.ys"
     },
+    "csharp": {
+      "label": "C#",
+      "version": "10.0.402",
+      "binary": "C:\\Program Files\\dotnet\\dotnet.EXE",
+      "source": "benchmarks\\csharp\\Program.cs"
+    },
+    "fsharp": {
+      "label": "F#",
+      "version": "10.0.402",
+      "binary": "C:\\Program Files\\dotnet\\dotnet.EXE",
+      "source": "benchmarks\\fsharp\\Program.fs"
+    },
     "lua": {
       "label": "Lua",
       "version": "Lua 5.5.0  Copyright (C) 1994-2025 Lua.org, PUC-Rio",
@@ -32,7 +44,7 @@
     "ruby": {
       "label": "Ruby",
       "version": "ruby 4.0.9 (2026-10-23 revision 3e93b23afc) +PRISM [x64-mingw-ucrt]",
-      "binary": "C:\\Users\\MSI-User\\scoop\\apps\\ruby\\current\\bin\\ruby.exe",
+      "binary": "C:\\Users\\MSI-User\\scoop\\apps\\ruby\\current\\bin\\ruby.EXE",
       "source": "benchmarks\\ruby\\bench.rb"
     },
     "javascript": {
@@ -64,306 +76,666 @@
     "fib": "recursive fib(32)",
     "loop": "10,000,000 iterations of a bounded integer loop",
     "array": "2,000,000-element fill/update/sum",
-    "string": "20,000 concatenations of 'abcdefghij'"
+    "string": "20,000 concatenations of 'abcdefghij'",
+    "dispatch": "200,000 enum/switch/result state-machine steps",
+    "collections": "200,000-key map and set operations",
+    "records": "200,000 record field updates and aggregation"
   },
   "expectedChecksums": {
     "fib": 2178309,
     "loop": 997765,
     "array": 995781,
-    "string": 200000
+    "string": 200000,
+    "dispatch": 66652,
+    "collections": 363478,
+    "records": 983301
   },
   "results": {
     "yenscript": {
       "fib": {
         "medianUs": 16000,
-        "minUs": 16000,
+        "minUs": 14000,
         "maxUs": 17000,
         "runsUs": [
           17000,
-          16000,
+          14000,
           16000
         ]
       },
       "loop": {
         "medianUs": 34000,
-        "minUs": 34000,
-        "maxUs": 34000,
+        "minUs": 33000,
+        "maxUs": 38000,
         "runsUs": [
           34000,
-          34000,
-          34000
+          38000,
+          33000
         ]
       },
       "array": {
-        "medianUs": 14000,
+        "medianUs": 13000,
         "minUs": 13000,
         "maxUs": 14000,
         "runsUs": [
-          14000,
           13000,
-          14000
+          14000,
+          13000
         ]
       },
       "string": {
-        "medianUs": 0,
+        "medianUs": 1000,
         "minUs": 0,
         "maxUs": 1000,
         "runsUs": [
           1000,
-          0,
+          1000,
           0
+        ]
+      },
+      "dispatch": {
+        "medianUs": 6000,
+        "minUs": 5000,
+        "maxUs": 6000,
+        "runsUs": [
+          5000,
+          6000,
+          6000
+        ]
+      },
+      "collections": {
+        "medianUs": 89000,
+        "minUs": 85000,
+        "maxUs": 95000,
+        "runsUs": [
+          95000,
+          89000,
+          85000
+        ]
+      },
+      "records": {
+        "medianUs": 10000,
+        "minUs": 9000,
+        "maxUs": 10000,
+        "runsUs": [
+          9000,
+          10000,
+          10000
+        ]
+      }
+    },
+    "csharp": {
+      "fib": {
+        "medianUs": 10133,
+        "minUs": 9722,
+        "maxUs": 10317,
+        "runsUs": [
+          10317,
+          9722,
+          10133
+        ]
+      },
+      "loop": {
+        "medianUs": 32342,
+        "minUs": 31903,
+        "maxUs": 34140,
+        "runsUs": [
+          34140,
+          31903,
+          32342
+        ]
+      },
+      "array": {
+        "medianUs": 10650,
+        "minUs": 10555,
+        "maxUs": 10998,
+        "runsUs": [
+          10998,
+          10555,
+          10650
+        ]
+      },
+      "string": {
+        "medianUs": 349166,
+        "minUs": 344491,
+        "maxUs": 349555,
+        "runsUs": [
+          349555,
+          349166,
+          344491
+        ]
+      },
+      "dispatch": {
+        "medianUs": 3367,
+        "minUs": 3038,
+        "maxUs": 3454,
+        "runsUs": [
+          3454,
+          3367,
+          3038
+        ]
+      },
+      "collections": {
+        "medianUs": 16155,
+        "minUs": 16012,
+        "maxUs": 16224,
+        "runsUs": [
+          16012,
+          16155,
+          16224
+        ]
+      },
+      "records": {
+        "medianUs": 2895,
+        "minUs": 2610,
+        "maxUs": 3524,
+        "runsUs": [
+          2895,
+          2610,
+          3524
+        ]
+      }
+    },
+    "fsharp": {
+      "fib": {
+        "medianUs": 11752,
+        "minUs": 11496,
+        "maxUs": 11897,
+        "runsUs": [
+          11496,
+          11897,
+          11752
+        ]
+      },
+      "loop": {
+        "medianUs": 32823,
+        "minUs": 31421,
+        "maxUs": 33852,
+        "runsUs": [
+          32823,
+          33852,
+          31421
+        ]
+      },
+      "array": {
+        "medianUs": 9897,
+        "minUs": 9490,
+        "maxUs": 10287,
+        "runsUs": [
+          9897,
+          10287,
+          9490
+        ]
+      },
+      "string": {
+        "medianUs": 348242,
+        "minUs": 348121,
+        "maxUs": 356012,
+        "runsUs": [
+          356012,
+          348242,
+          348121
+        ]
+      },
+      "dispatch": {
+        "medianUs": 3294,
+        "minUs": 3116,
+        "maxUs": 3844,
+        "runsUs": [
+          3116,
+          3844,
+          3294
+        ]
+      },
+      "collections": {
+        "medianUs": 16630,
+        "minUs": 16456,
+        "maxUs": 18393,
+        "runsUs": [
+          18393,
+          16630,
+          16456
+        ]
+      },
+      "records": {
+        "medianUs": 3172,
+        "minUs": 2660,
+        "maxUs": 3849,
+        "runsUs": [
+          2660,
+          3849,
+          3172
         ]
       }
     },
     "lua": {
       "fib": {
-        "medianUs": 109000,
-        "minUs": 107000,
-        "maxUs": 117000,
+        "medianUs": 105000,
+        "minUs": 105000,
+        "maxUs": 105000,
         "runsUs": [
-          117000,
-          107000,
-          109000
+          105000,
+          105000,
+          105000
         ]
       },
       "loop": {
-        "medianUs": 92000,
-        "minUs": 92000,
-        "maxUs": 98000,
+        "medianUs": 85000,
+        "minUs": 85000,
+        "maxUs": 89000,
         "runsUs": [
-          98000,
-          92000,
-          92000
+          89000,
+          85000,
+          85000
         ]
       },
       "array": {
-        "medianUs": 54000,
-        "minUs": 53000,
-        "maxUs": 56000,
+        "medianUs": 57000,
+        "minUs": 51000,
+        "maxUs": 58000,
         "runsUs": [
-          54000,
-          56000,
-          53000
+          58000,
+          57000,
+          51000
         ]
       },
       "string": {
-        "medianUs": 339000,
-        "minUs": 337000,
-        "maxUs": 359000,
+        "medianUs": 317000,
+        "minUs": 316000,
+        "maxUs": 331000,
         "runsUs": [
-          337000,
-          359000,
-          339000
+          316000,
+          331000,
+          317000
+        ]
+      },
+      "dispatch": {
+        "medianUs": 11000,
+        "minUs": 11000,
+        "maxUs": 11000,
+        "runsUs": [
+          11000,
+          11000,
+          11000
+        ]
+      },
+      "collections": {
+        "medianUs": 14000,
+        "minUs": 13000,
+        "maxUs": 14000,
+        "runsUs": [
+          14000,
+          14000,
+          13000
+        ]
+      },
+      "records": {
+        "medianUs": 53000,
+        "minUs": 50000,
+        "maxUs": 53000,
+        "runsUs": [
+          50000,
+          53000,
+          53000
         ]
       }
     },
     "python": {
       "fib": {
-        "medianUs": 238964,
-        "minUs": 237844,
-        "maxUs": 239134,
+        "medianUs": 222381,
+        "minUs": 217478,
+        "maxUs": 226872,
         "runsUs": [
-          239134,
-          237844,
-          238964
+          222381,
+          226872,
+          217478
         ]
       },
       "loop": {
-        "medianUs": 517499,
-        "minUs": 511902,
-        "maxUs": 521685,
+        "medianUs": 495670,
+        "minUs": 491256,
+        "maxUs": 497337,
         "runsUs": [
-          511902,
-          521685,
-          517499
+          491256,
+          497337,
+          495670
         ]
       },
       "array": {
-        "medianUs": 206455,
-        "minUs": 198655,
-        "maxUs": 226059,
+        "medianUs": 195729,
+        "minUs": 192844,
+        "maxUs": 196150,
         "runsUs": [
-          198655,
-          206455,
-          226059
+          196150,
+          195729,
+          192844
         ]
       },
       "string": {
-        "medianUs": 1800,
-        "minUs": 1640,
-        "maxUs": 2078,
+        "medianUs": 1702,
+        "minUs": 1616,
+        "maxUs": 1938,
         "runsUs": [
-          2078,
-          1800,
-          1640
+          1702,
+          1938,
+          1616
+        ]
+      },
+      "dispatch": {
+        "medianUs": 74343,
+        "minUs": 74208,
+        "maxUs": 75310,
+        "runsUs": [
+          74208,
+          75310,
+          74343
+        ]
+      },
+      "collections": {
+        "medianUs": 84938,
+        "minUs": 84338,
+        "maxUs": 86979,
+        "runsUs": [
+          84338,
+          84938,
+          86979
+        ]
+      },
+      "records": {
+        "medianUs": 70954,
+        "minUs": 66099,
+        "maxUs": 74317,
+        "runsUs": [
+          74317,
+          66099,
+          70954
         ]
       }
     },
     "ruby": {
       "fib": {
-        "medianUs": 123478,
-        "minUs": 119271,
-        "maxUs": 125316,
+        "medianUs": 116634,
+        "minUs": 115536,
+        "maxUs": 118717,
         "runsUs": [
-          123478,
-          125316,
-          119271
+          115536,
+          118717,
+          116634
         ]
       },
       "loop": {
-        "medianUs": 339946,
-        "minUs": 325900,
-        "maxUs": 342163,
+        "medianUs": 260774,
+        "minUs": 256678,
+        "maxUs": 266176,
         "runsUs": [
-          339946,
-          342163,
-          325900
+          266176,
+          260774,
+          256678
         ]
       },
       "array": {
-        "medianUs": 174802,
-        "minUs": 157256,
-        "maxUs": 182176,
+        "medianUs": 151048,
+        "minUs": 149543,
+        "maxUs": 158032,
         "runsUs": [
-          157256,
-          182176,
-          174802
+          151048,
+          158032,
+          149543
         ]
       },
       "string": {
-        "medianUs": 1085008,
-        "minUs": 1071281,
-        "maxUs": 1101219,
+        "medianUs": 1005025,
+        "minUs": 1001619,
+        "maxUs": 1008933,
         "runsUs": [
-          1071281,
-          1085008,
-          1101219
+          1005025,
+          1001619,
+          1008933
+        ]
+      },
+      "dispatch": {
+        "medianUs": 26877,
+        "minUs": 26056,
+        "maxUs": 28471,
+        "runsUs": [
+          26877,
+          26056,
+          28471
+        ]
+      },
+      "collections": {
+        "medianUs": 120051,
+        "minUs": 113208,
+        "maxUs": 123524,
+        "runsUs": [
+          120051,
+          123524,
+          113208
+        ]
+      },
+      "records": {
+        "medianUs": 50060,
+        "minUs": 49479,
+        "maxUs": 51522,
+        "runsUs": [
+          51522,
+          49479,
+          50060
         ]
       }
     },
     "javascript": {
       "fib": {
-        "medianUs": 17167,
-        "minUs": 16180,
-        "maxUs": 17633,
+        "medianUs": 16533,
+        "minUs": 15660,
+        "maxUs": 16597,
         "runsUs": [
-          17167,
-          17633,
-          16180
+          16597,
+          16533,
+          15660
         ]
       },
       "loop": {
-        "medianUs": 34002,
-        "minUs": 33336,
-        "maxUs": 34064,
+        "medianUs": 33764,
+        "minUs": 33601,
+        "maxUs": 34028,
         "runsUs": [
-          33336,
-          34002,
-          34064
+          34028,
+          33764,
+          33601
         ]
       },
       "array": {
-        "medianUs": 23186,
-        "minUs": 22611,
-        "maxUs": 23408,
+        "medianUs": 21947,
+        "minUs": 20858,
+        "maxUs": 22098,
         "runsUs": [
-          23186,
-          22611,
-          23408
+          22098,
+          20858,
+          21947
         ]
       },
       "string": {
-        "medianUs": 2278,
-        "minUs": 2000,
-        "maxUs": 2445,
+        "medianUs": 2048,
+        "minUs": 1809,
+        "maxUs": 2143,
         "runsUs": [
-          2445,
-          2000,
-          2278
+          2143,
+          2048,
+          1809
+        ]
+      },
+      "dispatch": {
+        "medianUs": 7413,
+        "minUs": 7267,
+        "maxUs": 7843,
+        "runsUs": [
+          7267,
+          7413,
+          7843
+        ]
+      },
+      "collections": {
+        "medianUs": 55045,
+        "minUs": 53192,
+        "maxUs": 64596,
+        "runsUs": [
+          55045,
+          53192,
+          64596
+        ]
+      },
+      "records": {
+        "medianUs": 21275,
+        "minUs": 18585,
+        "maxUs": 22388,
+        "runsUs": [
+          21275,
+          22388,
+          18585
         ]
       }
     },
     "php": {
       "fib": {
-        "medianUs": 234606,
-        "minUs": 230815,
-        "maxUs": 250692,
+        "medianUs": 224538,
+        "minUs": 216949,
+        "maxUs": 230646,
         "runsUs": [
-          250692,
-          230815,
-          234606
+          230646,
+          224538,
+          216949
         ]
       },
       "loop": {
-        "medianUs": 161420,
-        "minUs": 158401,
-        "maxUs": 163445,
+        "medianUs": 153918,
+        "minUs": 151976,
+        "maxUs": 158295,
         "runsUs": [
-          161420,
-          163445,
-          158401
+          158295,
+          153918,
+          151976
         ]
       },
       "array": {
-        "medianUs": 98107,
-        "minUs": 93677,
-        "maxUs": 100452,
+        "medianUs": 91669,
+        "minUs": 91115,
+        "maxUs": 94271,
         "runsUs": [
-          98107,
-          100452,
-          93677
+          94271,
+          91669,
+          91115
         ]
       },
       "string": {
-        "medianUs": 35850,
-        "minUs": 35080,
-        "maxUs": 39797,
+        "medianUs": 37833,
+        "minUs": 37469,
+        "maxUs": 38687,
         "runsUs": [
-          35850,
-          39797,
-          35080
+          37833,
+          37469,
+          38687
+        ]
+      },
+      "dispatch": {
+        "medianUs": 30757,
+        "minUs": 25967,
+        "maxUs": 32982,
+        "runsUs": [
+          32982,
+          30757,
+          25967
+        ]
+      },
+      "collections": {
+        "medianUs": 27144,
+        "minUs": 25437,
+        "maxUs": 28729,
+        "runsUs": [
+          28729,
+          27144,
+          25437
+        ]
+      },
+      "records": {
+        "medianUs": 38185,
+        "minUs": 36227,
+        "maxUs": 38978,
+        "runsUs": [
+          38978,
+          36227,
+          38185
         ]
       }
     },
     "vbscript": {
       "fib": {
-        "medianUs": 1128906,
-        "minUs": 1085938,
-        "maxUs": 1175781,
+        "medianUs": 1132812,
+        "minUs": 1125000,
+        "maxUs": 1164062,
         "runsUs": [
-          1085938,
-          1128906,
-          1175781
+          1125000,
+          1132812,
+          1164062
         ]
       },
       "loop": {
-        "medianUs": 808594,
-        "minUs": 808594,
-        "maxUs": 816406,
+        "medianUs": 851562,
+        "minUs": 851562,
+        "maxUs": 867188,
         "runsUs": [
-          808594,
-          808594,
-          816406
+          851562,
+          867188,
+          851562
         ]
       },
       "array": {
-        "medianUs": 570312,
+        "medianUs": 585938,
         "minUs": 570312,
-        "maxUs": 621094,
+        "maxUs": 593750,
         "runsUs": [
-          621094,
           570312,
-          570312
+          593750,
+          585938
         ]
       },
       "string": {
-        "medianUs": 292969,
-        "minUs": 246094,
-        "maxUs": 359375,
+        "medianUs": 226562,
+        "minUs": 226562,
+        "maxUs": 398438,
         "runsUs": [
-          292969,
-          359375,
-          246094
+          226562,
+          398438,
+          226562
+        ]
+      },
+      "dispatch": {
+        "medianUs": 171875,
+        "minUs": 164062,
+        "maxUs": 171875,
+        "runsUs": [
+          171875,
+          171875,
+          164062
+        ]
+      },
+      "collections": {
+        "medianUs": 9640625,
+        "minUs": 9546875,
+        "maxUs": 9710938,
+        "runsUs": [
+          9710938,
+          9640625,
+          9546875
+        ]
+      },
+      "records": {
+        "medianUs": 125000,
+        "minUs": 125000,
+        "maxUs": 125000,
+        "runsUs": [
+          125000,
+          125000,
+          125000
         ]
       }
     },
@@ -372,33 +744,63 @@
         "skipped": true
       },
       "loop": {
-        "medianUs": 968641,
-        "minUs": 949427,
-        "maxUs": 978628,
+        "medianUs": 1005221,
+        "minUs": 992794,
+        "maxUs": 1018297,
         "runsUs": [
-          968641,
-          949427,
-          978628
+          1018297,
+          1005221,
+          992794
         ]
       },
       "array": {
-        "medianUs": 473732,
-        "minUs": 457612,
-        "maxUs": 478407,
+        "medianUs": 564045,
+        "minUs": 485857,
+        "maxUs": 884657,
         "runsUs": [
-          478407,
-          457612,
-          473732
+          564045,
+          485857,
+          884657
         ]
       },
       "string": {
-        "medianUs": 1952201,
-        "minUs": 1810370,
-        "maxUs": 1973201,
+        "medianUs": 2110828,
+        "minUs": 2109929,
+        "maxUs": 2126448,
         "runsUs": [
-          1952201,
-          1810370,
-          1973201
+          2126448,
+          2109929,
+          2110828
+        ]
+      },
+      "dispatch": {
+        "medianUs": 169220,
+        "minUs": 165551,
+        "maxUs": 171010,
+        "runsUs": [
+          169220,
+          171010,
+          165551
+        ]
+      },
+      "collections": {
+        "medianUs": 163772,
+        "minUs": 163047,
+        "maxUs": 165014,
+        "runsUs": [
+          165014,
+          163047,
+          163772
+        ]
+      },
+      "records": {
+        "medianUs": 148272,
+        "minUs": 99664,
+        "maxUs": 184024,
+        "runsUs": [
+          99664,
+          148272,
+          184024
         ]
       }
     }

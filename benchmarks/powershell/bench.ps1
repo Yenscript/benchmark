@@ -4,6 +4,9 @@ $FIB_N = 32
 $LOOP_N = 10000000
 $ARRAY_N = 2000000
 $STRING_N = 20000
+$DISPATCH_N = 200000
+$COLLECTIONS_N = 200000
+$RECORDS_N = 200000
 $PIECE = "abcdefghij"
 
 function Get-Fib([int]$n) {
@@ -41,6 +44,68 @@ function Invoke-BenchString([int]$n) {
     return $text.Length
 }
 
+function Invoke-BenchDispatch([int]$n) {
+    [int]$total = 0
+    [int]$mode = 0
+    for ([int]$i = 0; $i -lt $n; $i++) {
+        [int]$value = 0
+        switch ($mode) {
+            0 {
+                $value = $i % 97
+                if ($value -eq 0) { $value = 1 }
+            }
+            1 { $value = ($i % 89) + 1 }
+            default { $value = ($i % 83) + 2 }
+        }
+        $total = ($total + $value) % 1000003
+        $mode = ($mode + 1) % 3
+    }
+    return $total
+}
+
+function Invoke-BenchCollections([int]$n) {
+    $mapping = [System.Collections.Generic.Dictionary[int,int]]::new()
+    for ([int]$i = 0; $i -lt $n; $i++) {
+        $mapping[$i] = ($i * 7) % 1009
+    }
+    [int]$total = 0
+    for ([int]$i = 0; $i -lt $n; $i++) {
+        $total = ($total + $mapping[$i]) % 1000003
+    }
+    $seen = [System.Collections.Generic.HashSet[int]]::new()
+    for ([int]$i = 0; $i -lt $n; $i++) {
+        [void]$seen.Add(($i * 13) % $n)
+    }
+    for ([int]$i = 0; $i -lt $n; $i++) {
+        if ($seen.Contains($i)) { $total = ($total + 1) % 1000003 }
+    }
+    for ([int]$i = 0; $i -lt $n; $i++) {
+        $mapping[$i] = $mapping[$i] + 3
+    }
+    for ([int]$i = 0; $i -lt $n; $i++) {
+        $total = ($total + $mapping[$i]) % 1000003
+    }
+    return $total
+}
+
+function Invoke-BenchRecords([int]$n) {
+    [int[]]$xs = [int[]]::new($n)
+    [int[]]$ys = [int[]]::new($n)
+    for ([int]$i = 0; $i -lt $n; $i++) {
+        $xs[$i] = $i % 251
+        $ys[$i] = ($i * 3) % 251
+    }
+    for ([int]$i = 0; $i -lt $n; $i++) {
+        $xs[$i] = ($xs[$i] + 1) % 251
+        $ys[$i] = ($ys[$i] + 2) % 251
+    }
+    [int]$total = 0
+    for ([int]$i = 0; $i -lt $n; $i++) {
+        $total = ($total + $xs[$i] * 3 + $ys[$i]) % 1000003
+    }
+    return $total
+}
+
 function Measure-Benchmark([string]$name, [scriptblock]$body) {
     $watch = [System.Diagnostics.Stopwatch]::StartNew()
     $checksum = & $body
@@ -55,3 +120,6 @@ function Measure-Benchmark([string]$name, [scriptblock]$body) {
 Measure-Benchmark "loop" { Invoke-BenchLoop $LOOP_N }
 Measure-Benchmark "array" { Invoke-BenchArray $ARRAY_N }
 Measure-Benchmark "string" { Invoke-BenchString $STRING_N }
+Measure-Benchmark "dispatch" { Invoke-BenchDispatch $DISPATCH_N }
+Measure-Benchmark "collections" { Invoke-BenchCollections $COLLECTIONS_N }
+Measure-Benchmark "records" { Invoke-BenchRecords $RECORDS_N }

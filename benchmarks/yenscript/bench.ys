@@ -3,6 +3,28 @@
 using package system;
 from system import *;
 using package operating_system as os;
+from os import *;
+
+record Point { x: int; y: int; }
+enum Mode { Idle; Running; Paused; }
+
+fn nextMode(mode: Mode): Mode {
+    return switch (mode) {
+        Mode.Idle => Mode.Running,
+        Mode.Running => Mode.Paused,
+        Mode.Paused => Mode.Idle
+    };
+}
+
+fn weigh(mode: Mode, i: int): result<int, string> {
+    const value: int = switch (mode) {
+        Mode.Idle => i % 97,
+        Mode.Running => i % 89 + 1,
+        Mode.Paused => i % 83 + 2
+    };
+    if (value == 0) { return err("idle-zero"); }
+    return ok(value);
+}
 
 fn fib(n: int): int {
     if (n < 2) {
@@ -44,6 +66,65 @@ fn benchString(n: int): int {
     return strings:byteLength(text);
 }
 
+fn benchDispatch(n: int): int {
+    var total: int = 0;
+    var mode: Mode = Mode.Idle;
+    for (var i: int = 0; i < n; i += 1) {
+        const result: result<int, string> = weigh(mode, i);
+        if (result:IsOk()) {
+            total = (total + result:Unwrap()) % 1000003;
+        } else {
+            total = (total + 1) % 1000003;
+        }
+        mode = nextMode(mode);
+    }
+    return total;
+}
+
+fn benchCollections(n: int): int {
+    const m: map<int, int> = map:new();
+    for (var i: int = 0; i < n; i += 1) {
+        m:Set(i, (i * 7) % 1009);
+    }
+    var total: int = 0;
+    for (var i: int = 0; i < n; i += 1) {
+        total = (total + m:Get(i)) % 1000003;
+    }
+    const s: set<int> = set:new();
+    for (var i: int = 0; i < n; i += 1) {
+        s:Add((i * 13) % n);
+    }
+    for (var i: int = 0; i < n; i += 1) {
+        if (s:Contains(i)) { total = (total + 1) % 1000003; }
+    }
+    for (var i: int = 0; i < n; i += 1) {
+        m:Set(i, m:Get(i) + 3);
+    }
+    for (var i: int = 0; i < n; i += 1) {
+        total = (total + m:Get(i)) % 1000003;
+    }
+    return total;
+}
+
+fn benchRecords(n: int): int {
+    const points: table<Point> = {};
+    points:Resize(n);
+    for (var i: int = 0; i < n; i += 1) {
+        points:Set(i, Point { x: i % 251, y: (i * 3) % 251 });
+    }
+    for (var i: int = 0; i < n; i += 1) {
+        const p: Point = points:GetView(i);
+        p.x = (p.x + 1) % 251;
+        p.y = (p.y + 2) % 251;
+    }
+    var total: int = 0;
+    for (var i: int = 0; i < n; i += 1) {
+        const p: Point = points:Get(i);
+        total = (total + p.x * 3 + p.y) % 1000003;
+    }
+    return total;
+}
+
 fn report(name: string, elapsedMs: int, checksum: int): void {
     console:print(
         name + "\t" + convert:intToString(elapsedMs * 1000) + "\t" + convert:intToString(checksum)
@@ -70,4 +151,19 @@ fn main() {
     const stringChecksum: int = benchString(20000);
     const stringElapsed: int = os:monotonicMillis() - started;
     report("string", stringElapsed, stringChecksum);
+
+    started = os:monotonicMillis();
+    const dispatchChecksum: int = benchDispatch(200000);
+    const dispatchElapsed: int = os:monotonicMillis() - started;
+    report("dispatch", dispatchElapsed, dispatchChecksum);
+
+    started = os:monotonicMillis();
+    const collectionsChecksum: int = benchCollections(200000);
+    const collectionsElapsed: int = os:monotonicMillis() - started;
+    report("collections", collectionsElapsed, collectionsChecksum);
+
+    started = os:monotonicMillis();
+    const recordsChecksum: int = benchRecords(200000);
+    const recordsElapsed: int = os:monotonicMillis() - started;
+    report("records", recordsElapsed, recordsChecksum);
 }
